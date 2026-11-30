@@ -11,7 +11,8 @@ import {
 } from '@/lib/content/queries'
 import { absoluteSiteUrl } from '@/lib/seo/siteUrl'
 
-export const dynamic = 'force-dynamic'
+// Public sitemap: regenerate at most every five minutes instead of on every request.
+export const revalidate = 300
 
 function contentDate(...values: Array<string | null | undefined>): Date | undefined {
   const timestamps = values
