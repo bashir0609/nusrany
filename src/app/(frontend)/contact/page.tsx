@@ -87,7 +87,8 @@ export default async function ContactPage() {
           ) : null}
         </div>
 
-        <div>
+        <div id="request-assistance" tabIndex={-1} className="scroll-mt-28">
+          <h2 className="mb-3 text-xl">Request assistance</h2>
           {contact.formIntro ? <p className="mb-6 text-muted">{contact.formIntro}</p> : null}
           <RequestAssistanceForm
             services={services.map((service) => ({ title: service.title, slug: service.slug }))}

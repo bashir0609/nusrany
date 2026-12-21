@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test'
 
+test('homepage request assistance CTA leads to the contact form without submitting it', async ({ page }) => {
+  await page.goto('/')
+  const hero = page.locator('section[aria-labelledby="home-hero-title"]')
+  const cta = hero.getByRole('link', { name: 'Request Assistance', exact: true })
+  await expect(cta).toHaveAttribute('href', '/contact#request-assistance')
+  await cta.click()
+  await expect(page).toHaveURL(/\/contact#request-assistance$/)
+  const formTarget = page.locator('#request-assistance')
+  await expect(formTarget.getByRole('heading', { name: 'Request assistance' })).toBeVisible()
+  await expect(formTarget.getByRole('button', { name: 'Request Assistance' })).toBeVisible()
+})
+
 test('contact page shows the sensitive-data warning near the form', async ({ page }) => {
   await page.goto('/contact')
   await expect(
