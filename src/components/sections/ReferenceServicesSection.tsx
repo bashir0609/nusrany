@@ -18,6 +18,17 @@ const groups: ServiceGroup[] = [
 ]
 
 function matches(service: Service, group: ServiceGroup) {
+  const groupBySlug: Record<string, string> = {
+    'tax-preparation': 'Tax & Financial Services',
+    'notary-public': 'Documents & Notary',
+    'immigration-form-assistance': 'Documents & Notary',
+    'defensive-driving': 'Transportation Services',
+    'tlc-transportation': 'Transportation Services',
+    'business-services': 'Business Services',
+  }
+  const knownGroup = groupBySlug[service.slug]
+  if (knownGroup) return knownGroup === group.title
+
   const text = `${service.title} ${service.shortDescription ?? ''}`.toLowerCase()
   return group.keywords.some((keyword) => text.includes(keyword))
 }

@@ -123,11 +123,11 @@ export function MobileMenu({ services, phone, whatsApp }: MobileMenuProps) {
                 <WhatsAppIcon className="h-5 w-5" aria-hidden="true" /> WhatsApp
               </a>
               <Link
-                href="/contact"
+                href="/contact#request-assistance"
                 onClick={() => setOpen(false)}
                 className="premium-button premium-button-secondary"
               >
-                Book Appointment
+                Request Assistance
               </Link>
             </div>
           </nav>

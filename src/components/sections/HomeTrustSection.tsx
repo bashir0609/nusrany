@@ -34,7 +34,7 @@ export function HomeTrustSection({ whyHeading, whyItems, whoHeading, whoItems }:
           <ul className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {audiences.slice(0, 5).map((item, index) => (
               <li key={item.label} className="bg-white p-5">
-                <span className="text-xs font-bold tracking-[0.16em] text-brand-lime">0{index + 1}</span>
+                <span className="text-xs font-bold tracking-[0.16em] text-brand-secondary">0{index + 1}</span>
                 <p className="mt-8 text-sm font-bold leading-5 text-brand-primary">{item.label}</p>
               </li>
             ))}

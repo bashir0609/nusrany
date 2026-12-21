@@ -55,7 +55,7 @@ export default async function ContactPage() {
             <li className="flex items-start gap-2">
               <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
               <span>
-                {settings.street}, {settings.city}, {settings.state} {settings.zip}
+                {`${settings.street}, ${settings.city}, ${settings.state} ${settings.zip}`}
               </span>
             </li>
           </ul>

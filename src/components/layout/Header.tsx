@@ -50,7 +50,7 @@ export function Header({ settings, services }: HeaderProps) {
             <PhoneIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {formatDisplayPhone(settings.phone)}
           </a>
-          <Link href="/contact" className="premium-button premium-button-lime min-h-9 px-4 py-2 text-xs">Book Appointment</Link>
+          <Link href="/contact#request-assistance" className="premium-button premium-button-lime min-h-9 px-4 py-2 text-xs">Request Assistance</Link>
         </div>
         <MobileMenu services={navServices} phone={settings.phone} whatsApp={settings.whatsApp} />
       </div>
