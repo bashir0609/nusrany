@@ -8,7 +8,7 @@ export function StatsStripSection({ settings }: StatsStripSectionProps) {
   const languages = (settings.languages ?? []).map((item) => item.label).filter(Boolean)
   const items = [
     { title: servingTitle, detail: 'A local office for families and businesses.' },
-    ...(credentials.length > 0 ? credentials.map((label) => ({ title: label, detail: 'Verified professional credential.' })) : [
+    ...(credentials.length > 0 ? credentials.map((label) => ({ title: label, detail: null })) : [
       { title: 'Authorized IRS e-file Provider', detail: 'Professional tax filing support.' },
       { title: 'PTIN Registered Tax Preparer', detail: 'Careful, documented tax assistance.' },
       { title: 'Certified NY Notary Public', detail: 'Reliable document notarization.' },
@@ -29,7 +29,7 @@ export function StatsStripSection({ settings }: StatsStripSectionProps) {
           {items.slice(0, 5).map((item) => (
             <div key={item.title} className="border-l border-brand-lime/70 pl-4">
               <p className="text-sm font-bold leading-5 text-white">{item.title}</p>
-              <p className="mt-2 text-xs leading-5 text-white/65">{item.detail}</p>
+              {item.detail ? <p className="mt-2 text-xs leading-5 text-white/80">{item.detail}</p> : null}
             </div>
           ))}
         </div>

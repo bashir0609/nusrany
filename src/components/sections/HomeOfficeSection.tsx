@@ -12,7 +12,7 @@ export function HomeOfficeSection({ settings }: HomeOfficeSectionProps) {
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
         <div>
           <p className="section-kicker">Visit us</p>
-          <SectionHeading title={`A real Queens office, close to home`} lead="Come by for a conversation, bring your questions, and leave with a clear next step." />
+          <SectionHeading title="Visit our Hollis, Queens office" lead="Get directions or call ahead to check availability." />
           <div className="mt-7 flex flex-wrap gap-3">
             {settings.directionsUrl ? <a href={settings.directionsUrl} target="_blank" rel="noopener noreferrer" className="premium-button premium-button-primary">{settings.getDirectionsLabel || 'Get Directions'} →</a> : null}
             <a href={buildTelHref(settings.phone)} className="premium-button premium-button-secondary">Call {formatDisplayPhone(settings.phone)}</a>
@@ -24,7 +24,7 @@ export function HomeOfficeSection({ settings }: HomeOfficeSectionProps) {
           <div className="grid gap-8 p-3 pt-6 md:grid-cols-2 md:p-4 md:pt-7">
             <div>
               <p className="eyebrow">Our office</p>
-              <p className="mt-4 text-lg font-bold leading-8 text-brand-primary">{settings.street}<br />{settings.city}, {settings.state} {settings.zip}</p>
+              <p className="mt-4 text-lg font-bold leading-8 text-brand-primary">{settings.street}<br />{`${settings.city}, ${settings.state} ${settings.zip}`}</p>
               {settings.walkInsNote ? <p className="mt-4 text-sm leading-6 text-muted">{settings.walkInsNote}</p> : null}
             </div>
             <div>
